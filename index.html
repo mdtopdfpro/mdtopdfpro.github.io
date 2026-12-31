@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MD to PDF Pro — Obsidian & Markdown to PDF for Windows</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="claude:search" content="Landing page for MD to PDF Pro, a free Windows app that turns Obsidian and Markdown notes into colorful PDFs. It has a live Markdown to PDF animation with theme switching, a demo video, screenshots, features, command line examples and FAQ. Light design with indigo and cyan accents.">
+<meta name="description" content="Free Windows desktop app and CLI that converts Obsidian and Markdown notes into colorful PDFs with callouts, math, Mermaid diagrams and Bengali text.">
+<link rel="canonical" href="https://mdtopdfpro.github.io/">
+<meta property="og:title" content="MD to PDF Pro">
+<meta property="og:url" content="https://mdtopdfpro.github.io/">
+<meta property="og:image" content="https://mdtopdfpro.github.io/assets/poster.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fd;--card:#fff;--ink:#12162e;--mute:#565d7d;--a:#5b55f0;--b:#06b6d4;--line:#e3e5f3;--dark:#0e1228}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,'Hind Siliguri',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.025em;text-wrap:balance}h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;margin-bottom:12px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}img,video{max-width:100%;display:block}:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{width:min(1160px,100% - 36px);margin-inline:auto}section{padding:clamp(56px,8vw,108px) 0}.center{text-align:center}.sub{color:var(--mute);max-width:58ch}.center .sub{margin-inline:auto}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -10px #5b55f066}.btn.solid{border:0;color:#fff;background:linear-gradient(100deg,#4f46e5,#0891b2)}
+.btn.solid::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;transform:skewX(-20deg);background:#fff5;animation:shine 3.5s infinite}@keyframes shine{60%,100%{left:120%}}
+.grad{background:linear-gradient(100deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g 6s linear infinite}@keyframes g{to{background-position:200%}}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<style>
+#bar{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:0 0;z-index:9}
+header{position:sticky;top:0;z-index:8;background:#f7f8fde0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:800;font-size:1.25rem}.logo small{font-weight:500;color:var(--mute);font-size:.75rem;margin-left:8px}
+.links{display:flex;gap:26px;color:var(--mute);font-weight:500}.links a:hover{color:var(--a)}nav .btn{padding:9px 16px}@media(max-width:800px){.links{display:none}}
+</style>
+<div id="bar"></div>
+<header><nav class="wrap"><a class="logo" href="#top" style="display:flex;align-items:center;gap:10px"><img src="assets/logo-icon.svg" alt="" width="34" height="34">MD to PDF Pro</a>
+<div class="links"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#cli">CLI</a><a href="#faq">FAQ</a></div>
+<a class="btn solid" data-dl>Download</a></nav></header>
+
+<style>
+.hero{padding:clamp(48px,7vw,88px) 0 40px;background:radial-gradient(700px 360px at 15% 0,#5b55f022,transparent),radial-gradient(700px 360px at 90% 10%,#06b6d422,transparent)}
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.8rem);font-weight:800;margin:14px auto 18px;max-width:16ch}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:500}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.themes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:48px 0 16px}.themes button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 15px;display:flex;gap:8px;align-items:center}.themes i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--x),var(--y))}.themes button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pane{border-radius:18px;height:470px;overflow:hidden;min-width:0;box-shadow:0 30px 60px -35px #12162e66}
+.editor{background:var(--dark);color:#cfd5ff;font:400 .84rem/1.9 'JetBrains Mono','Hind Siliguri',monospace;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}.editor::after{content:"▍";color:var(--b);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.page{--x:#6366f1;--y:#06b6d4;--paper:#fff;--fg:#1c2140;--soft:#eef0fd;background:var(--paper);color:var(--fg);padding:22px;border-top:5px solid var(--x);transition:background .5s,color .5s,border-color .5s;font-size:.9rem}
+.page>*{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.cover{background:linear-gradient(120deg,var(--x),var(--y));color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px}.cover h3{font-size:1.4rem}
+.callout{border-left:4px solid var(--x);background:var(--soft);border-radius:8px;padding:8px 12px;margin:10px 0}.callout b{color:var(--x)}
+.page pre{background:#10172e;color:#d7defc;border-radius:10px;padding:10px 14px;font:400 .78rem/1.7 'JetBrains Mono',monospace;overflow:auto}
+.page table{width:100%;border-collapse:collapse;margin-top:10px}.page th{background:var(--x);color:#fff;text-align:left;padding:4px 10px}.page td{border-bottom:1px solid var(--soft);padding:4px 10px}
+@media(max-width:820px){.studio{grid-template-columns:minmax(0,1fr)}.editor{height:260px}.pane.page{height:auto;min-height:440px}}
+</style>
+<main id="top">
+<div class="hero"><div class="wrap center">
+<span class="pill">Free · Open source (MIT) · Windows 10/11 · v1.12.3</span>
+<h1>Plain notes in. <span class="grad">Beautiful PDFs</span> out.</h1>
+<p class="sub">Turn Obsidian and Markdown notes into colorful, study-ready PDFs with callouts, math, diagrams and বাংলা text. No LaTeX or Pandoc needed.</p>
+<div class="cta"><a class="btn solid" data-dl>⬇ Download for Windows</a><a class="btn" data-repo>View on GitHub</a></div>
+<div class="themes" id="themes" aria-label="Preview theme"></div>
+<div class="studio" style="text-align:left"><div class="pane editor" id="src" aria-label="Markdown source"></div><div class="pane page" id="page" aria-label="PDF preview"></div></div>
+<p class="sub" style="font-size:.8rem;margin-top:10px">An illustration in your browser. Real PDF output is shown below.</p>
+</div></div>
+
+<style>
+.chips{overflow:hidden;padding:18px 0;border-block:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.track{display:flex;width:max-content;animation:sl 30s linear infinite;font-weight:700;color:var(--mute)}.track span{padding:0 26px;white-space:nowrap}@keyframes sl{to{transform:translateX(-50%)}}
+.frame{margin-top:36px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 70px -40px #5b55f088;background:var(--card)}.frame video,.frame img{width:100%;height:auto}
+</style>
+<div class="chips"><div class="track" id="track" aria-hidden="true"></div></div>
+<section id="demo"><div class="wrap center"><h2 class="rv">Write and watch the PDF take shape</h2><p class="sub rv">Write mode keeps a live preview beside your editor. Press Ctrl+P to export.</p>
+<div class="frame rv"><video src="assets/demo.mp4" poster="assets/poster.jpg" muted loop playsinline controls preload="metadata" id="vid"></video></div></div></section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:38px}.f{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden;text-align:left}.f.w{grid-column:span 3}
+.f::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px at var(--mx,-300px) var(--my,-300px),#5b55f01f,transparent)}
+.f .ic{font-size:1.7rem;display:inline-block;margin-bottom:12px;transition:transform .35s}.f:hover .ic{transform:scale(1.3) rotate(-10deg)}.f h3{margin-bottom:8px}.f p{color:var(--mute)}
+@media(max-width:880px){.f,.f.w{grid-column:span 6}}
+</style>
+<section id="features" style="padding-top:0"><div class="wrap center"><h2 class="rv">Made for people who take notes seriously</h2><p class="sub rv">Students, developers and writers get textbook-style pages from the files they already have.</p><div class="bento" id="bento"></div></div></section>
+
+<style>
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}.tabs button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;font-weight:500}.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+#shot{animation:pop .5s}#screens .frame{margin-top:22px}#screens .frame img{cursor:zoom-in}
+dialog{border:0;border-radius:14px;padding:0;margin:auto;max-width:96vw;max-height:94vh}dialog::backdrop{background:#0e1228e6}dialog img{max-height:94vh;width:auto;cursor:zoom-out}
+</style>
+<section id="screens" style="background:#eef0fb"><div class="wrap center"><h2 class="rv">See the real app</h2><p class="sub rv" id="cap"></p><div class="tabs rv" id="tabs" role="tablist"></div><div class="frame rv"><img id="shot" alt="" src="assets/hero.webp"></div></div></section>
+<dialog id="zoom"><img alt="Enlarged screenshot"></dialog>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;counter-reset:s}.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left}.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;margin-bottom:14px}
+.note{margin:22px auto 0;max-width:720px;background:#fff7e6;border:1px solid #f5d58a;border-radius:14px;padding:14px 18px;text-align:left;font-size:.92rem}
+@media(max-width:880px){.steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap center"><h2 class="rv">From note to PDF in four steps</h2><div class="steps">
+<div class="step rv"><h3>Open</h3><p class="sub">Install and launch MD to PDF Pro.</p></div><div class="step rv" style="--d:100ms"><h3>Drop</h3><p class="sub">Drag in .md files or a whole folder.</p></div><div class="step rv" style="--d:200ms"><h3>Style</h3><p class="sub">Pick a theme and your options.</p></div><div class="step rv" style="--d:300ms"><h3>Convert</h3><p class="sub">Your PDF appears next to the note, or where you choose.</p></div></div>
+<p class="note rv"><b>Windows SmartScreen:</b> the installer is not signed with a paid certificate, so Windows may say “Windows protected your PC”. If you downloaded it from the official GitHub release, click <b>More info → Run anyway</b>.</p></div></section>
+
+<style>
+.term{background:var(--dark);color:#d7defc;border-radius:18px;margin-top:34px;text-align:left;max-width:820px;margin-inline:auto;overflow:hidden}.term header{all:unset;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #ffffff1a}.term .tb{display:flex;gap:6px;flex-wrap:wrap}.term button{background:none;border:0;border-radius:8px;padding:6px 12px;color:#aab2e8}.term button[aria-pressed=true]{background:#ffffff1f;color:#fff}.term pre{padding:22px;min-height:96px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .92rem/1.8 'JetBrains Mono',monospace}
+</style>
+<section id="cli" style="padding-top:0"><div class="wrap center"><h2 class="rv">Prefer the terminal?</h2><p class="sub rv">The command-line tool, run as <code>md2pdf</code>, handles scripts and batches. It needs Node.js and Chrome, Edge or Chromium.</p>
+<div class="term rv"><header><div class="tb" id="cmds"></div><button id="copy">Copy</button></header><pre><code id="cmd"></code></pre></div></div></section>
+
+<style>
+.faq{max-width:780px;margin:30px auto 0;text-align:left}details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 20px}summary{padding:16px 0;font-weight:700;cursor:pointer}details p{padding-bottom:16px;color:var(--mute)}details[open] p{animation:pop .4s}
+</style>
+<section id="faq" style="padding-top:0"><div class="wrap center"><h2 class="rv">Questions</h2><div class="faq" id="qa"></div></div></section>
+
+<style>.end{background:linear-gradient(120deg,#4338ca,#0e7490);color:#fff;border-radius:28px;padding:clamp(36px,6vw,72px) 24px;text-align:center}.end p{margin:0 0 26px;opacity:.92}.end .btn{color:var(--ink)}footer{padding:34px 0;color:var(--mute);font-size:.92rem}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}footer a{margin-right:18px}footer a:hover{color:var(--a)}</style>
+<div class="wrap"><div class="end rv"><h2>Make your next note worth reading</h2><p>Free download for Windows 10 and 11 (64-bit).</p><a class="btn" data-dl>⬇ Download MD to PDF Pro v1.12.3</a></div></div>
+</main>
+<footer><div class="wrap"><div>© 2026 Asadullah Atik · MIT License · Bundled fonts under SIL OFL</div><div><a data-repo>GitHub</a><a data-path="/issues">Report a bug</a><a data-path="/blob/main/LICENSE">License</a><a href="https://github.com/AsadullahAtik" target="_blank" rel="noopener">Author</a></div></div></footer>
+
+<script>
+const REPO='https://github.com/mddocpro/mddocpro';
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const link=(el,u)=>{el.href=u;el.target='_blank';el.rel='noopener'};
+all('[data-dl]').forEach(e=>link(e,REPO+'/releases/latest'));all('[data-repo]').forEach(e=>link(e,REPO));all('[data-path]').forEach(e=>link(e,REPO+e.dataset.path));
+
+// Markdown -> PDF illustration
+const MD=`# Binary Search
+#dsa #cpp
+
+> [!tip] Why it is fast
+> Each step halves the range: O(log n).
+
+\`\`\`cpp
+int mid = l + (r - l) / 2;
+\`\`\`
+
+| Case  | Time     |
+| Best  | O(1)     |
+| Worst | O(log n) |
+
+বাংলা লেখাও ঠিকভাবে আসে।`;
+const blocks=[
+ [2,'<div class="cover"><h3>Binary Search</h3><span>#dsa #cpp</span></div>'],
+ [5,'<div class="callout"><b>💡 Why it is fast</b><br>Each step halves the range: O(log n).</div>'],
+ [9,'<pre>int mid = l + (r - l) / 2;</pre>'],
+ [14,'<table><tr><th>Case</th><th>Time</th></tr><tr><td>Best</td><td>O(1)</td></tr><tr><td>Worst</td><td>O(log n)</td></tr></table>'],
+ [16,'<p style="margin-top:10px">বাংলা লেখাও ঠিকভাবে আসে।</p>']];
+const lines=MD.split('\n');let pos=0,done=0;
+const emit=n=>{while(done<blocks.length&&n>=blocks[done][0])$('page').insertAdjacentHTML('beforeend',blocks[done++][1])};
+function type(){
+  if(document.hidden)return setTimeout(type,500);
+  pos+=2;$('src').textContent=MD.slice(0,pos);$('src').scrollTop=9999;
+  const full=MD.slice(0,pos).split('\n').length-1;emit(full);
+  if(pos<MD.length)return setTimeout(type,34);
+  emit(lines.length);setTimeout(()=>{pos=0;done=0;$('page').innerHTML='';type()},6000)}
+if(calm){$('src').textContent=MD;emit(lines.length)}else type();
+const T=[['Aurora','#6366f1','#06b6d4','#fff','#1c2140','#eef0fd'],['Sunset','#ea580c','#ec4899','#fff','#3a1c12','#fff1e8'],['Forest','#15803d','#0d9488','#fff','#12301f','#e9f7ee'],['Midnight','#6d6af5','#0891b2','#0b1020','#e3e7ff','#1a2142'],['Paper','#1d4ed8','#2563eb','#fff','#111827','#eef2ff']];
+T.forEach(([n,x,y,p,f,s],i)=>{const b=document.createElement('button');b.innerHTML=`<i style="--x:${x};--y:${y}"></i>${n}`;b.setAttribute('aria-pressed',!i);
+  b.onclick=()=>{[['--x',x],['--y',y],['--paper',p],['--fg',f],['--soft',s]].forEach(v=>$('page').style.setProperty(...v));[...$('themes').children].forEach(c=>c.setAttribute('aria-pressed',c===b))};$('themes').append(b)});
+
+const tags=['Callouts','Wikilinks','KaTeX math','Mermaid diagrams','Syntax highlighting','Task lists','Footnotes','বাংলা text','Tables','Front-matter'];
+$('track').innerHTML=[...tags,...tags,...tags,...tags].map(t=>`<span>✦ ${t}</span>`).join('');
+$('bento').innerHTML=[['🧩','Speaks Obsidian','Callouts, wikilinks, tags, highlights and image embeds carry over to the PDF.',1],['📚','One book from many notes','Merge notes into a single PDF with chapters, a table of contents and page numbers.',1],['∑','Math and diagrams','KaTeX equations and Mermaid charts render in place.'],['✍️','Editor with live preview','Slash commands, table editing, autosave and crash recovery.'],['🎨','Themes you control','Five built-in themes and a theme editor for colors and fonts.'],['🖨️','Print friendly','White backgrounds, grayscale and light code blocks. A4, A5, Letter, Legal, A3.'],['❗','Mistakes summary','Collect every mistake callout onto one revision page.'],['🖊️','Your signature','Sign with your name or a handwritten signature image.']]
+ .map(([i,h,p,w],n)=>`<article class="f rv${w?' w':''}" style="--d:${n%3*90}ms"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></article>`).join('');
+
+// screenshots
+const S=[['Write','hero','Write on the left, see the finished page on the right.'],['PDF output','pdf-output','Cover banner, callouts, math, diagrams and code from plain Markdown.'],['Themes','themes','The same note in different themes.'],['Convert','convert-mode','Drag, drop and convert single files or folders.'],['Theme editor','theme-editor','Adjust colors, headings, fonts and code blocks.'],['Vault browser','vault-browser','Search your vault and filter by tags.']];
+let cur=0,auto=!calm;
+const show=i=>{cur=i;const [n,f,c]=S[i],m=$('shot');m.src=`assets/${f}.webp`;m.alt=`MD to PDF Pro screenshot: ${n}`;$('cap').textContent=c;m.style.animation='none';m.offsetWidth;m.style.animation='';[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
+S.forEach(([n],i)=>{const b=document.createElement('button');b.role='tab';b.textContent=n;b.onclick=()=>{auto=false;show(i)};$('tabs').append(b)});show(0);
+let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('shot'));
+setInterval(()=>{if(auto&&vis&&!$('zoom').open)show((cur+1)%S.length)},4500);
+$('shot').onclick=()=>{$('zoom').firstElementChild.src=$('shot').src;$('zoom').showModal()};$('zoom').onclick=()=>$('zoom').close();
+
+// CLI
+const C=[['One note','md2pdf binary-search.md'],['Themed','md2pdf binary-search.md -t sunset --toc --signature "Atik"'],['Whole vault','md2pdf ./notes -r -o ./pdf -t my.theme.json'],['Merge','md2pdf a.md b.md --merge --footer-right "Page {page} of {pages}"']];
+let ci=0;const pick=i=>{ci=i;$('cmd').textContent='$ '+C[i][1];$('copy').textContent='Copy';[...$('cmds').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+C.forEach(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(i);$('cmds').append(b)});pick(0);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(C[ci][1]);$('copy').textContent='Copied ✓'}catch{$('copy').textContent='Select and copy'}};
+
+[['Is MD to PDF Pro free?','Yes. It is released under the MIT License and you can download it from GitHub.'],['Does it work with Obsidian?','Yes. It reads standard .md files from any vault, including callouts, wikilinks, tags and embedded images.'],['Do I need Chrome, Node.js or LaTeX?','Not for the desktop app. Only the command-line tool needs Node.js and a Chromium-based browser.'],['Does it support বাংলা?','Yes. Bengali text renders correctly in the PDF.'],['Is there a macOS or Linux version?','Currently only a Windows installer is available.'],['How do I update?','Download the latest Setup file and run it. It installs over the old version.']].forEach(([q,a])=>$('qa').insertAdjacentHTML('beforeend',`<details class="rv"><summary>${q}</summary><p>${a}</p></details>`));
+
+const vid=$('vid');new IntersectionObserver(e=>{e[0].isIntersecting&&!calm?vid.play().catch(()=>{}):vid.pause()},{threshold:.4}).observe(vid);
+all('.f').forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+addEventListener('scroll',()=>$('bar').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`,{passive:true});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08});all('.rv').forEach(x=>ro.observe(x));
+</script>
+</body>
+</html>
